@@ -1,0 +1,29 @@
+#dl { max-width: 760px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 18px 40px; }
+.dl-hero { text-align: center; margin-bottom: 26px; animation: rise 0.6s ease both; }
+.dl-hero .logo { margin: 0 auto; display: block; }
+.dl-hero h1 { margin: 10px 0 4px; font-size: 42px; font-weight: 800; }
+.dl-lead { margin: 0; font-size: 20px; color: #dcdcf5; }
+.dl-ver { margin: 8px 0 0; color: var(--moon); font-weight: 700; min-height: 1.5em; }
+.dl-grid { display: grid; gap: 12px; }
+@media (min-width: 640px) { .dl-grid { grid-template-columns: 1fr 1fr; } }
+.dl-btn {
+  display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 14px 18px;
+  border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
+  color: var(--text); text-decoration: none; box-shadow: var(--shadow);
+  animation: rise 0.55s ease both; transition: transform 0.15s, border-color 0.2s;
+}
+.dl-btn:nth-child(2) { animation-delay: 60ms; } .dl-btn:nth-child(3) { animation-delay: 120ms; } .dl-btn:nth-child(4) { animation-delay: 180ms; }
+.dl-btn:hover { border-color: rgba(255, 217, 138, 0.4); }
+.dl-btn:active { transform: scale(0.98); }
+.dl-btn.mine { background: linear-gradient(135deg, rgba(255, 217, 138, 0.22), rgba(255, 217, 138, 0.08)); border-color: rgba(255, 217, 138, 0.5); }
+.dl-ic { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 217, 138, 0.14); color: var(--moon); flex: none; }
+.dl-txt { flex: 1; display: flex; flex-direction: column; }
+.dl-txt b { font-size: 22px; font-weight: 800; }
+.dl-txt span { color: var(--muted); font-size: 15px; }
+.dl-go { color: var(--moon); }
+.dl-notes { display: grid; gap: 10px; margin-top: 22px; }
+.dl-note { padding: 14px 16px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.dl-note b { display: flex; align-items: center; gap: 8px; font-size: 18px; color: var(--moon); }
+.dl-note p { margin: 6px 0 0; color: #dcdcf5; }
+.dl-err { text-align: center; color: #ffc2c2; }
+.dl-err a { color: var(--moon); }

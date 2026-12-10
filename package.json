@@ -1,0 +1,45 @@
+{
+  "name": "od-sipur",
+  "productName": "עוד סיפור",
+  "version": "1.0.0",
+  "description": "עוד סיפור — סיפורי לילה טוב בעברית, מוקראים בקול",
+  "author": "israelb014",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "homepage": "https://israelb014.github.io/od-sipur/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/israelb014/od-sipur.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:capacitor": "vite build --mode capacitor && cap sync android",
+    "build:electron": "vite build --mode electron",
+    "preview": "vite preview",
+    "tts": "node scripts/tts.mjs",
+    "icons": "node scripts/icons.mjs",
+    "test": "node scripts/smoke.mjs",
+    "electron": "npm run build:electron && electron .",
+    "dist:win": "npm run build:electron && electron-builder --win nsis --publish never",
+    "dist:linux": "npm run build:electron && electron-builder --linux AppImage --publish never",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@fontsource/rubik": "^5.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.65.2",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

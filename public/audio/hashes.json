@@ -1,0 +1,34 @@
+{
+  "01-yareach": {
+    "hash": "599ec506aac79e94",
+    "duration": 92.856
+  },
+  "02-anan": {
+    "hash": "7b68aaefe615b89f",
+    "duration": 92.256
+  },
+  "03-shaked": {
+    "hash": "f680c229c2cc9ee7",
+    "duration": 100.608
+  },
+  "04-kochav": {
+    "hash": "00786a89cce4e47b",
+    "duration": 104.352
+  },
+  "05-muki": {
+    "hash": "6f16055bdfe63eff",
+    "duration": 111.936
+  },
+  "06-zehavi": {
+    "hash": "6ee38e6bbd5871cc",
+    "duration": 103.68
+  },
+  "07-migdal": {
+    "hash": "a4818087a5df56f2",
+    "duration": 101.04
+  },
+  "08-rakevet": {
+    "hash": "82e0b8bb6812769d",
+    "duration": 100.752
+  }
+}
