@@ -100,7 +100,7 @@ jobs:
           rm -f "$RUNNER_TEMP/release.jks"
       - uses: actions/upload-artifact@v4
         with:
-          name: android
+          name: dist-android
           path: out/*.apk
           if-no-files-found: error
 
@@ -122,7 +122,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - uses: actions/upload-artifact@v4
         with:
-          name: windows
+          name: dist-windows
           path: |
             release/*.exe
             release/*.exe.blockmap
@@ -145,7 +145,7 @@ jobs:
       - run: npx electron-builder --linux AppImage --publish never
       - uses: actions/upload-artifact@v4
         with:
-          name: linux
+          name: dist-linux
           path: |
             release/*.AppImage
             release/latest-linux.yml
@@ -161,6 +161,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+          pattern: dist-*
           merge-multiple: true
       - run: ls -la artifacts
       - name: Create or update release

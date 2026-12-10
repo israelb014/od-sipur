@@ -24,14 +24,20 @@ function banner(text, buttonLabel, onClick) {
 function initServiceWorker() {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   if (import.meta.env.DEV) return;
+  // Reload only when the user asked for the update. The very first install also
+  // fires controllerchange (clients.claim) and must not interrupt a story.
+  let userAskedUpdate = false;
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (!userAskedUpdate || refreshing) return;
     refreshing = true;
     location.reload();
   });
   const offer = (worker) => {
-    banner('יש גרסה חדשה — רענן', 'רענון', () => worker.postMessage({ type: 'SKIP_WAITING' }));
+    banner('יש גרסה חדשה — רענן', 'רענון', () => {
+      userAskedUpdate = true;
+      worker.postMessage({ type: 'SKIP_WAITING' });
+    });
   };
   window.addEventListener('load', async () => {
     try {

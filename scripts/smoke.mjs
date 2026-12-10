@@ -21,7 +21,8 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.card');
   const cards = await page.locator('.card').count();
   if (cards !== 8) fail(`expected 8 cards, got ${cards}`);
   await page.screenshot({ path: `${OUT}/01-library-phone.png` });
