@@ -37,7 +37,7 @@ function guess() {
 }
 
 function sizeMB(bytes) {
-  return bytes ? `${(bytes / 1048576).toFixed(0)} MB` : '';
+  return bytes ? `<bdi dir="ltr">${(bytes / 1048576).toFixed(0)} MB</bdi>` : '';
 }
 
 function render(release, error) {
